@@ -14,6 +14,7 @@ import components.timing as timing
 import components.pin as pin
 import components.stats as stats
 import components.cmsIon as cmsIon
+import components.common as common
 
 from builder.modules.ipac import Hy8001, Hy8002
 from builder.modules.DLS8512 import DLS8512
@@ -60,6 +61,8 @@ support.initialise_dbd()
 SetDLSRecordNames()
 
 ioc_name = args.ioc_name
+
+common.set_environment(Location)
 
 Autosave(ioc_name, AUTOSAVE_PATH)
 

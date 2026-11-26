@@ -19,7 +19,7 @@ from builder.modules.DLS8515 import DLS8516
 from builder.modules.autosave import Autosave
 from builder.modules.devIocStats import IocAdminRTEMS
 
-from components import cmsIon, fanMonitor, timing, signals, actuator, camera, beamControl, stats
+from components import cmsIon, fanMonitor, timing, signals, actuator, camera, beamControl, stats, common
 
 # Directory holding the autosave files of all RTEMS IOCs, as seen from the IOC.
 # This is the RTEMS test area, reached through the NFS mount made at boot.
@@ -68,6 +68,8 @@ support.initialise_dbd()
 SetDLSRecordNames()
 
 ioc_name = args.ioc_name
+
+common.set_environment('LI')
 
 Autosave(ioc_name, AUTOSAVE_PATH)
 

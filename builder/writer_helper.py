@@ -24,9 +24,22 @@ def parse_args(default_ioc_name, argv=None, description=None):
     parser.add_argument(
         '--out-dir', default='iocs', metavar='DIR',
         help='Directory in which the IOC directory is created (default: iocs)')
+    parser.add_argument(
+        '--env', action='append', default=[], metavar='NAME=VALUE',
+        help='Set an environment variable in the startup script, overriding '
+             'any value set by the IOC script, e.g. for testing '
+             '--env EPICS_CAS_SERVER_PORT=7164. May be repeated.')
     args = parser.parse_args(argv)
+    for setting in args.env:
+        if '=' not in setting:
+            parser.error(f'--env {setting}: expected NAME=VALUE')
+        _env_overrides.append(setting.split('=', 1))
     support.load_release(args.release)
     return args
+
+
+# Environment settings from the command line, applied when the IOC is written
+_env_overrides = []
 
 
 def write_db(name: str, directory='.'):
@@ -107,6 +120,8 @@ def write_ioc(ioc_name: str, out_dir='iocs', dbd_name=None):
     """
     if dbd_name is None:
         dbd_name = ioc_name
+    for name, value in _env_overrides:
+        startup.epics_env_set(name, value)
     ioc_dir = Path(out_dir) / ioc_name
     db_files = write_db(ioc_name, ioc_dir / 'db')
     # Request files list the builder records before the template records.
