@@ -5,6 +5,8 @@
 
 import epicsdbbuilder
 
+from builder import support
+
 from builder.DLSRecordName import SetDLSRecordNames, SetDomain
 from builder.modules.IOCinfo import IOCinfo
 from builder.modules.ipac import DIRECTION_INPUT, DIRECTION_OUTPUT
@@ -56,7 +58,8 @@ Hardware connections:
   9.C   <- Fan status monitor
 '''
 
-epicsdbbuilder.InitialiseDbd('/dls_sw/epics/R3.14.12.7/base/')
+support.parse_args()
+support.initialise_dbd()
 SetDLSRecordNames()
 
 ioc_name = 'LI-DI-IOC-01'

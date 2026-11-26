@@ -11,8 +11,7 @@ from builder.device import Device, autodepends
 class resampleLib(Device):
     '''Base library implements all other functions defined in the resample
     module.'''
-    DbdBaseDir = '/home/brw82791/epics/Diagnostics/'
-    DbdDir = 'diagTools/'
+    Module = 'DIAGTOOLS'
     DbdFileList = ['diagToolsResample']
 
 

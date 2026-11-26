@@ -6,12 +6,12 @@ from builder.template import Substitution
 
 class _AutosaveFile(Substitution):
     Macros = ('device', 'file',)
-    TemplateDir = 'autosave/5-9dls3'
+    Module = 'AUTOSAVE'
     TemplateFile = 'dlssrfile.template'
 
 class _AutosaveStatus(Substitution):
     Macros = ('device', 'name')
-    TemplateDir = 'autosave/5-9dls3'
+    Module = 'AUTOSAVE'
     TemplateFile = 'dlssrstatus.template'
 
 def autosave_add_templates(iocName: str, db_suffix: str = '', name: str|None = None):

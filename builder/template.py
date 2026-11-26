@@ -1,5 +1,8 @@
+import os
 import re
 import sys
+
+from builder.support import module_path
 
 # This re matches the $( msi syntax until the first ) or (
 macro_start = re.compile(r'\$\(([^\(\)]*)')
@@ -29,8 +32,8 @@ macro_desc_re = re.compile(
 
 class Substitution():
 
-    TemplateBaseDir = '/dls_sw/prod/R3.14.12.7/support'
-    TemplateDir = ""
+    # RELEASE macro naming the support module providing TemplateFile
+    Module = None
     TemplateFile = None
     Macros = None
     Defaults = {}
@@ -92,7 +95,7 @@ class Substitution():
             width = max(len(macro) for macro in cls.Descriptions)
             for macro, description in cls.Descriptions.items():
                 print(f'#  {macro:<{width}}  {description}', file=file)
-        print(f'file {cls.TemplateBaseDir}/{cls.TemplateDir}/db/{cls.TemplateFile}', file=file)
+        print(f'file {cls.template_path()}', file=file)
         print('{', file=file)
         cls._print_pattern(file=file)
         for instance in cls.instances:
@@ -106,10 +109,14 @@ class Substitution():
                 subclass.print_substitutions(file=f)
 
     @classmethod
-    def parse_template(cls):
+    def template_path(cls):
         if cls.TemplateFile is None:
             raise ValueError("TemplateFile not defined for class %s" % cls.__name__)
-        text = open(cls.TemplateBaseDir + '/' + cls.TemplateDir + '/db/' + cls.TemplateFile).read()
+        return os.path.join(module_path(cls.Module), 'db', cls.TemplateFile)
+
+    @classmethod
+    def parse_template(cls):
+        text = open(cls.template_path()).read()
         required_names = []
         default_names = []
         default_values = []

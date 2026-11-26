@@ -1,17 +1,23 @@
+import os
+
 import epicsdbbuilder
+
+from builder.support import module_path
+
 
 class Device():
 
-    DbdBaseDir = '/dls_sw/prod/R3.14.12.7/support/'
-    DbdDir = ''
+    # RELEASE macro naming the support module providing DbdFileList
+    Module = None
     DbdFileList = []
     _loaded_dbds = set()
 
     @classmethod
     def load_dbd_list(cls):
-        for cls in reversed(cls.__mro__):
-            for dbd in cls.__dict__.get('DbdFileList', []):
-                dbdpath = cls.DbdBaseDir + cls.DbdDir + '/dbd/' + dbd + '.dbd'
+        for klass in reversed(cls.__mro__):
+            for dbd in klass.__dict__.get('DbdFileList', []):
+                dbdpath = os.path.join(
+                    module_path(klass.Module), 'dbd', dbd + '.dbd')
                 cls.load_dbd(dbdpath)
 
     @classmethod

@@ -5,7 +5,7 @@ from builder.modules.asyn import Asyn
 
 # Digital to Analogue convert (DAC)
 class Hy8402(IpDevice, Asyn):
-    DbdDir = 'Hy8402ip/4-13/'
+    Module = 'HY8402IP'
     DbdFileList = ['Hy8402ip', 'funcgenRecord']
 
     def __init__(self, carrier, ipslot):

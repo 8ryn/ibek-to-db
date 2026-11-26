@@ -112,7 +112,7 @@ class _EventMap:
 
 
 class _EventReceiverCore(Device):
-    DbdDir = 'mrfTiming/2-4-1dls10/'
+    Module = 'MRFTIMING'
     DbdFileList = ['mrfCommon', 'mrfEr', 'dlsTime']
 
     def __init__(self, cardid, priority):

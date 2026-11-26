@@ -6,7 +6,7 @@ __all__ = ['Asyn', 'AsynSerial', 'AsynIP']
 
 
 class Asyn(Device):
-    DbdDir = 'asyn/4-31/'
+    Module = 'ASYN'
     DbdFileList = ['asyn']
 
 

@@ -1,6 +1,8 @@
 # Database generator for BR01
 
 import epicsdbbuilder
+
+from builder import support
 from epicsdbbuilder import ImportRecord, records
 
 from builder.DLSRecordName import SetDLSRecordNames, SetDomain, SetDevice, UnsetDevice
@@ -67,7 +69,8 @@ IocArea = 'DI'
 IocNumber = 1
 IocName = '%s-%s-IOC-%02d' % (IocLocation, IocArea, IocNumber)
 
-epicsdbbuilder.InitialiseDbd('/dls_sw/epics/R3.14.12.3/base/')
+support.parse_args()
+support.initialise_dbd()
 SetDLSRecordNames()
 
 stats.status(IocName)

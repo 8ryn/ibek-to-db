@@ -3,6 +3,8 @@
 # Try to create the db file corresponding to br with only card 4
 import epicsdbbuilder
 
+from builder import support
+
 from builder.DLSRecordName import SetDLSRecordNames, SetDomain
 from builder.modules.ipac import DIRECTION_INPUT
 from builder.template import Substitution
@@ -47,7 +49,8 @@ Hardware connections:
 '''
 
 
-epicsdbbuilder.InitialiseDbd('/dls_sw/epics/R3.14.12.3/base/')
+support.parse_args()
+support.initialise_dbd()
 SetDLSRecordNames()
 
 ioc_name = Location + '-DI-IOC-01'

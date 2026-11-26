@@ -1,0 +1,25 @@
+# EPICS base and support modules used to generate IOCs.
+#
+# Builder classes refer to modules by macro name only (e.g. Module = 'IPAC'),
+# so a different layout (for instance /epics/support/MODULE without version
+# directories) just needs a different RELEASE file, selected with --release
+# or the IBEK_TO_DB_RELEASE environment variable.
+
+SUPPORT = /dls_sw/prod/R3.14.12.7/support
+
+ASYN = $(SUPPORT)/asyn/4-31
+AUTOSAVE = $(SUPPORT)/autosave/5-9dls3
+CMSION = $(SUPPORT)/cmsIon/4-11
+DLS8512 = $(SUPPORT)/DLS8512/4-0
+DLS8515 = $(SUPPORT)/DLS8515/0-11
+HY8401IP = $(SUPPORT)/Hy8401ip/3-21
+HY8402IP = $(SUPPORT)/Hy8402ip/4-13
+IOCINFO = $(SUPPORT)/IOCinfo/4-2-8
+IPAC = $(SUPPORT)/ipac/2-8dls4-8-1
+MRFTIMING = $(SUPPORT)/mrfTiming/2-4-1dls10
+TIMINGTEMPLATES = $(SUPPORT)/TimingTemplates/6-11
+
+# Local diagnostics support module
+DIAGTOOLS = /home/brw82791/epics/Diagnostics/diagTools
+
+EPICS_BASE = /dls_sw/epics/R3.14.12.7/base

@@ -6,8 +6,7 @@ from builder.device import Device
 
 
 class supportLib(Device):
-    DbdBaseDir = '/home/brw82791/epics/Diagnostics/'
-    DbdDir = 'diagTools/'
+    Module = 'DIAGTOOLS'
     DbdFileList = ['diagToolsSupport']
 
     def sub(self, name, **args):

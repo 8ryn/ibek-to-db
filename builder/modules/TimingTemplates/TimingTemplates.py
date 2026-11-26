@@ -5,20 +5,20 @@ from builder.device import Device
 __all__ = ['MonitorEvent', 'EvrAlive']
 
 class TimingTemplates(Substitution):
-    TemplateDir = "TimingTemplates/6-11"
+    Module = 'TIMINGTEMPLATES'
 
 
 # Depends on EventReceiver (er, erevent)
 class BL_EVR_PMC(TimingTemplates, Device):
     TemplateFile = 'BL-EVR-PMC.template'
     LibFileList = ['timingfuncs']
-    DbdDir = 'TimingTemplates/6-11'
+    Module = 'TIMINGTEMPLATES'
     DbdFileList = ['TimingTemplates']
 
 class BL_EVR_PMC_disable_ch0(TimingTemplates, Device):
     TemplateFile = 'BL-EVR-PMC_disable_ch0.template'
     LibFileList = ['timingfuncs']
-    DbdDir = 'TimingTemplates/6-11'
+    Module = 'TIMINGTEMPLATES'
     DbdFileList = ['TimingTemplates']
 
 # Depends on EventReceiver (erevent)
@@ -28,7 +28,7 @@ class decode(TimingTemplates):
 class event_stats(TimingTemplates, Device):
     TemplateFile = 'event_stats.template'
     LibFileList = ['timingfuncs']
-    DbdDir = 'TimingTemplates/6-11'
+    Module = 'TIMINGTEMPLATES'
     DbdFileList = ['TimingTemplates']
 
 class evr_alive(TimingTemplates):

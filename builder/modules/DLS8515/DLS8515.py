@@ -3,7 +3,7 @@ from builder.modules.ipac.Carrier import IpDevice
 
 class DLS8515(IpDevice):
     '''Configure a Hy8515 ip module for RS232 serial communication'''
-    DbdDir = 'DLS8515/0-11/'
+    Module = 'DLS8515'
     DbdFileList = ['DLS8515']
 
     def __init__(self, carrier, ipslot, prefix="ty"):

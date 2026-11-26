@@ -3,7 +3,7 @@ from builder.record_factory import RecordFactory
 from builder.modules.ipac.Carrier import IpDevice
 
 class DLS8512(IpDevice):
-    DbdDir = 'DLS8512/4-0/'
+    Module = 'DLS8512'
     DbdFileList = ['DLS8512']
 
     def __init__(self, carrier, ipslot, cardid=None,

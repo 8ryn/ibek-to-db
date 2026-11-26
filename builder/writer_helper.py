@@ -2,6 +2,7 @@ import subprocess
 
 import epicsdbbuilder
 
+from builder.support import msi
 from builder.template import Substitution
 
 """
@@ -18,12 +19,13 @@ def write_db(name: str):
     Substitution.write_all_substitutions(f"{name}_expanded.substitutions")
     print(f"Wrote {name}_expanded.substitutions")
 
-    subst_result = subprocess.run(
-        ['msi', '-S', f"{name}_expanded.substitutions"],
-        stdout=open(f"{name}_expanded.db", 'w'),
-        stderr=subprocess.PIPE,
-        text=True
-    )
+    with open(f"{name}_expanded.db", 'w') as expanded:
+        subst_result = subprocess.run(
+            [msi(), '-S', f"{name}_expanded.substitutions"],
+            stdout=expanded,
+            stderr=subprocess.PIPE,
+            text=True
+        )
     if subst_result.returncode != 0:
         print(f"msi failed: {subst_result.stderr}")
     else:

@@ -5,7 +5,7 @@ from builder.device import Device
 class IpCarrier(Device):
     '''Support for IP carrier cards.'''
 
-    DbdDir = 'ipac/2-8dls4-8-1/'
+    Module = 'IPAC'
     DbdFileList = ['drvIpac']
 
     def __init__(self, slot, ip_support=True):
@@ -20,8 +20,7 @@ class IpDevice(Device): #Have kept this for now, have not yet worked out if nece
     '''All the IP cards installed in a carrier card should be declared as
     sub-classes of this class.'''
 
-    DbdBaseDir = '/dls_sw/prod/R3.14.12.7/support/'
-    DbdDir = 'ipac/2-8dls4-8-1/'
+    Module = 'IPAC'
     DbdFileList = ['drvIpac']
 
     def __init__(self, carrier: IpCarrier, ipslot, cardid=None):

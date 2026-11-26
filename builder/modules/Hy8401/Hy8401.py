@@ -16,7 +16,7 @@ def _ReadField(fields, key, param):
 
 class Hy8401(IpDevice):
     '''Hytec 8401 Analogue to Digital Converter (ADC).'''
-    DbdDir = 'Hy8401ip/3-21/'
+    Module = 'HY8401IP'
     DbdFileList = ['Hy8401ip']
 
     def __init__(self, carrier, ipslot, cardid=None):

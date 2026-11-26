@@ -3,14 +3,14 @@ from builder.template import Substitution
 
 
 class _cmsIon_Device(Device):
-    DbdDir = "cmsIon/4-11"
+    Module = 'CMSION'
     DbdFileList = ['cmsIonSupport']
 
 class _cmsIon_Substitution(Substitution):
-    TemplateDir = "cmsIon/4-11"
+    Module = 'CMSION'
 
 class cmsIon(_cmsIon_Substitution):
-    TemplateDir = "cmsIon/4-11"
+    Module = 'CMSION'
     TemplateFile  = 'cmsIon.template'
 
     # TODO: This previously had a dependence on streamDevice and handled copying the relevant protocol file
