@@ -2,6 +2,7 @@
 
 from .Carrier import IpCarrier
 from builder.record_factory import RecordFactory
+from builder.startup import allocate_vector, quote
 
 from epicsdbbuilder import records
 
@@ -47,6 +48,8 @@ class Hy8001(IpCarrier):
         self.invertin = int(invertin)
         self.invertout = int(invertout)
 
+        self.vector = allocate_vector()
+
         # Configure the bottom supported bit according to whether IP support
         # has been requested.
         if ip_support:
@@ -55,6 +58,18 @@ class Hy8001(IpCarrier):
         else:
             self.low_bit = 0
 
+
+    def startup_commands(self):
+        # RTEMS argument order: cardnum, vmeslot, vector, level, debounce,
+        # clock, scan, direction, invertin, invertout, debug.
+        lines = [
+            f'Hy8001Configure({self.cardid}, {self.slot}, {self.vector}, '
+            f'{self.intLevel}, 0, {self.clock}, {self.scan}, '
+            f'{self.direction}, {self.invertin}, {self.invertout}, 0)']
+        if self.ip_support:
+            lines += self.add_carrier_commands(
+                f'ipacAddHy8001({quote(self.slot)})')
+        return lines
 
     def register(self, offset, length):
         return _Hy8001register(self, offset, length)

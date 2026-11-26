@@ -4,6 +4,25 @@ from builder.record_factory import RecordFactory
 from builder.modules.ipac import IpDevice
 
 
+# Clock sample rates for ADC
+CLOCK_1Hz = 0
+CLOCK_2Hz = 1
+CLOCK_5Hz = 2
+CLOCK_10Hz = 3
+CLOCK_20Hz = 4
+CLOCK_50Hz = 5
+CLOCK_100Hz = 6
+CLOCK_200Hz = 7
+CLOCK_500Hz = 8
+CLOCK_1kHz = 9
+CLOCK_2kHz = 10
+CLOCK_5kHz = 11
+CLOCK_10kHz = 12
+CLOCK_20kHz = 13
+CLOCK_50kHz = 14
+CLOCK_100kHz = 15
+
+
 # Helper routine for consuming optional parameters.
 def _ReadField(fields, key, param):
     result = ''
@@ -20,9 +39,27 @@ class Hy8401(IpDevice):
     DbdFileList = ['Hy8401ip']
     LibFileList = ['Hy8401ip']
 
-    def __init__(self, carrier, ipslot, cardid=None):
+    def __init__(self, carrier, ipslot, cardid=None,
+                 intEnable = False,              # No interrupts
+                 externalClock = False,          # Use internal clock
+                 clockRate = CLOCK_100kHz,       #  running at 100kHz
+                 inhibit = False,                # Ignore front panel inhibit
+                 sampleSize = 0):                # Disable triggered capture
+        assert int(intEnable) in [0, 1], 'Invalid intEnable value'
+        assert int(externalClock) in [0, 1], 'Invalid externalClock value'
+        assert clockRate in range(16), 'Invalid clock rate'
+        assert int(inhibit) in [0, 1], 'Invalid inhibit value'
+        assert sampleSize >= 0, 'Invalid sample size'
+        assert (sampleSize > 0) <= bool(intEnable), \
+            'Triggered capture requires interrupts'
 
         super().__init__(carrier, ipslot, cardid)
+
+        self.intEnable = int(intEnable)
+        self.externalClock = int(externalClock)
+        self.clockRate = clockRate
+        self.inhibit = int(inhibit)
+        self.sampleSize = sampleSize
 
         address = '#C%d S0 @' % self.cardid
         self.bi = RecordFactory(records.bi, 'Hy8401ip', 'INP', address + 'MIS')
@@ -31,6 +68,15 @@ class Hy8401(IpDevice):
         self.longin = RecordFactory(records.longin, 'Hy8401ip', 'INP', address)
         self.longout = RecordFactory(
             records.longout, 'Hy8401ip', 'OUT', address)
+
+    def startup_commands(self):
+        # cardnum, carrier, ipslot, vector, itrState, aiType, clockSource,
+        # clockRate, inhibit, samples, spacing, trigger
+        return [
+            f'Hy8401ipConfigure({self.cardid}, {self.carrier.carrier_index()}, '
+            f'{self.ipslot}, {self.vector}, {self.intEnable}, 0, '
+            f'{self.externalClock}, {self.clockRate}, {self.inhibit}, 1, 1, '
+            f'{self.sampleSize})']
 
     def channel(self, channel):
         return _ADCchannel(self, channel)
@@ -54,6 +100,11 @@ class _ADCchannel:
             records.ai, 'Hy8401ip', 'INP', self._ai_address)
         self.waveform = RecordFactory(
             records.waveform, 'Hy8401ip', 'INP', self._waveform_address)
+
+    def SampleSize(self):
+        '''Returns number of samples for triggered capture or 0 if continuous
+        capture enabled instead.'''
+        return self.adc.sampleSize
 
     def _ai_address(self, fields):
         params = \

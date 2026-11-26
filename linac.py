@@ -94,7 +94,7 @@ monitor_adc = Hy8401(card5, 0) # Monitor signals (untriggered)
 zoomFocusReadbacks = [monitor_adc.channel(i) for i in range(2, 6)]
 
 # Miscellaneous signals (on booster trigger)
-gen_adc = Hy8401(card5, 1)
+gen_adc = Hy8401(card5, 1, intEnable=1, sampleSize=1000)
 # LI,LB-DI-WCM-01 - Wall Current Monitor
 li_wcm = gen_adc.channel(0)
 lb_wcm = gen_adc.channel(3)
@@ -115,7 +115,9 @@ pmt_dacs = [Hy8402(card6, i) for i in range(2)]  # Two DAC IPs on card 6
 pmt_dac_channels = [          # Each DAC IP has 16 DAC channels
     pmt_dacs[i].channel(j) for i in range(2) for j in range(16)]
 # Four ADC IPs on card 7
-pmt_adcs = [Hy8401(card7, i) for i in range(4)]
+pmt_adcs = [
+    Hy8401(card7, i, intEnable=1, sampleSize=signals.PMTsampleSize)
+    for i in range(4)]
 pmt_adc_channels = [          # Each ADC IP has 8 ADC channels
     pmt_adcs[i].channel(j) for i in range(4) for j in range(8)]
 

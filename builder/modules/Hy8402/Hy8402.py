@@ -9,8 +9,25 @@ class Hy8402(IpDevice, Asyn):
     DbdFileList = ['Hy8402ip']
     LibFileList = ['Hy8402ip']
 
-    def __init__(self, carrier, ipslot):
+    def __init__(self, carrier, ipslot, name=None,
+            doram=0, clockSource=0, clockRate=13, inhibit=0):
+        '''name, if given, also creates an asyn port of that name for the
+        card. doram=1 runs the card in function generator mode.'''
         super().__init__(carrier, ipslot, None)
+        self.name = name
+        self.doram = doram
+        self.clockSource = clockSource
+        self.clockRate = clockRate
+        self.inhibit = inhibit
+
+    def startup_commands(self):
+        lines = [
+            f'Hy8402ipConfigure({self.cardid}, {self.carrier.carrier_index()}, '
+            f'{self.ipslot}, {self.vector}, {self.doram}, {self.clockSource}, '
+            f'{self.clockRate}, {self.inhibit})']
+        if self.name:
+            lines.append(f'initHy8402ipAsyn("{self.name}", {self.cardid})')
+        return lines
 
     def channel(self, channel):
         return _DACchannel(self, channel)
