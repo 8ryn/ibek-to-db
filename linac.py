@@ -17,6 +17,7 @@ from builder.modules.ipac import Hy8001, Hy8002
 from builder.modules.Hy8401 import Hy8401
 from builder.modules.DLS8515 import DLS8516
 from builder.modules.autosave import Autosave
+from builder.modules.devIocStats import IocAdminRTEMS
 
 from components import cmsIon, fanMonitor, timing, signals, actuator, camera, beamControl, stats
 
@@ -71,6 +72,8 @@ ioc_name = args.ioc_name
 Autosave(ioc_name, AUTOSAVE_PATH)
 
 IOCinfo(device = ioc_name)
+
+IocAdminRTEMS(IOC = ioc_name)
 
 stats.status(ioc_name)
 

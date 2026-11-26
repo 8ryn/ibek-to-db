@@ -19,6 +19,7 @@ from builder.modules.ipac import Hy8001, Hy8002
 from builder.modules.DLS8512 import DLS8512
 from builder.modules.DLS8515 import DLS8516
 from builder.modules.autosave import Autosave
+from builder.modules.devIocStats import IocAdminRTEMS
 from builder.modules.IOCinfo import IOCinfo
 
 # Directory holding the autosave files of all RTEMS IOCs, as seen from the IOC.
@@ -63,6 +64,8 @@ ioc_name = args.ioc_name
 Autosave(ioc_name, AUTOSAVE_PATH)
 
 IOCinfo(device = ioc_name)
+
+IocAdminRTEMS(IOC = ioc_name)
 
 stats.status(ioc_name)
 
