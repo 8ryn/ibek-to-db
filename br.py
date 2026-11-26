@@ -18,8 +18,13 @@ import components.cmsIon as cmsIon
 from builder.modules.ipac import Hy8001, Hy8002
 from builder.modules.DLS8512 import DLS8512
 from builder.modules.DLS8515 import DLS8516
-from builder.modules.autosave import autosave_add_templates
+from builder.modules.autosave import Autosave
 from builder.modules.IOCinfo import IOCinfo
+
+# Directory holding the autosave files of all RTEMS IOCs, as seen from the IOC.
+# This is the RTEMS test area, reached through the NFS mount made at boot.
+# TODO: change to the production location once decided.
+AUTOSAVE_PATH = '/exports/iocs/rtems/autosave'
 
 cell = 2  #Hard coded for now, can be 2 or 4
 Location = 'BR%02dC' % cell
@@ -55,7 +60,7 @@ SetDLSRecordNames()
 
 ioc_name = args.ioc_name
 
-autosave_add_templates(ioc_name)
+Autosave(ioc_name, AUTOSAVE_PATH)
 
 IOCinfo(device = ioc_name)
 

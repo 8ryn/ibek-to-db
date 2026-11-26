@@ -2,6 +2,7 @@
 
 from builder.record_factory import RecordFactory
 from builder.device import Device
+from builder.startup import allocate_vector
 from builder.DLSRecordName import SetDevice, UnsetDevice, GetDevice
 from epicsdbbuilder import records
 
@@ -116,6 +117,10 @@ class _EventReceiverCore(Device):
     DbdFileList = ['mrfCommon', 'mrfEr', 'dlsTime']
     LibFileList = ['mrfCommon', 'mrfEr', 'dlsTime']
 
+    # The event receiver is initialised before all other hardware so that
+    # timestamps are working as early as possible.
+    startup_phase = -1
+
     def __init__(self, cardid, priority):
         super().__init__()
         self.cardid = cardid
@@ -140,12 +145,32 @@ class _EventReceiverCore(Device):
         fields['TSE'] = event
         return address
 
+    def configure_command(self):
+        raise NotImplementedError
+
+    def startup_commands(self):
+        return [
+            self.configure_command(),
+            f'ErTimeProviderInit({self.priority})',
+            'installLastResortEventProvider()',
+            'syncSysClock()',
+        ]
+
+
 class EventReceiverVME(_EventReceiverCore):
     def __init__(self,
             slot = 3, address = 0, intLevel = 5, priority = 10, cardid = None):
+        self.vector = allocate_vector()
         if cardid is None:
             cardid = slot
         super().__init__(cardid, priority)
+        self.slot = slot
+        self.address = address
+        self.intLevel = intLevel
+
+    def configure_command(self):
+        return (f'ErConfigureVME({self.cardid}, {self.slot}, '
+                f'0x{self.address:x}, {self.vector}, {self.intLevel})')
 
 
 class EventReceiverPMC(_EventReceiverCore):
@@ -153,6 +178,10 @@ class EventReceiverPMC(_EventReceiverCore):
         if cardid is None:
             cardid = card_index
         super().__init__(cardid, priority)
+        self.card_index = card_index
+
+    def configure_command(self):
+        return f'ErConfigurePMC({self.cardid}, {self.card_index})'
 
 
 # Timing system event receiver

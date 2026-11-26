@@ -16,9 +16,14 @@ from builder.modules.Hy8402 import Hy8402
 from builder.modules.ipac import Hy8001, Hy8002
 from builder.modules.Hy8401 import Hy8401
 from builder.modules.DLS8515 import DLS8516
-from builder.modules.autosave import autosave_add_templates
+from builder.modules.autosave import Autosave
 
 from components import cmsIon, fanMonitor, timing, signals, actuator, camera, beamControl, stats
+
+# Directory holding the autosave files of all RTEMS IOCs, as seen from the IOC.
+# This is the RTEMS test area, reached through the NFS mount made at boot.
+# TODO: change to the production location once decided.
+AUTOSAVE_PATH = '/exports/iocs/rtems/autosave'
 '''Linac Hardware Layout
 
 VME   IP
@@ -63,7 +68,7 @@ SetDLSRecordNames()
 
 ioc_name = args.ioc_name
 
-autosave_add_templates(ioc_name)
+Autosave(ioc_name, AUTOSAVE_PATH)
 
 IOCinfo(device = ioc_name)
 

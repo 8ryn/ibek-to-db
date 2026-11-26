@@ -17,6 +17,7 @@ within each Device.startup_phase, lower phases first.
 import re
 import shutil
 import sys
+from dataclasses import dataclass
 from datetime import datetime
 from pathlib import Path
 
@@ -35,6 +36,21 @@ def quote(text):
     '''Quotes a string as an iocsh argument.'''
     text = str(text).replace('\\', '\\\\').replace('"', '\\"')
     return f'"{text}"'
+
+
+@dataclass
+class NfsMount:
+    '''An explicit RTEMS NFS mount of server:export at mount_point,
+    authenticating as uid.gid.'''
+    server: str
+    export: str
+    mount_point: str
+    uid: int
+    gid: int
+
+    def command(self):
+        return (f'nfsMount({quote(f"{self.uid}.{self.gid}@{self.server}")}, '
+                f'{quote(self.export)}, {quote(self.mount_point)})')
 
 
 def epics_env_set(key, value):

@@ -1,1 +1,1 @@
-from .autosave import autosave_add_templates
+from .autosave import Autosave
