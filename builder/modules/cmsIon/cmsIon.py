@@ -1,5 +1,5 @@
 from builder.device import autodepends
-from builder.modules.streamDevice import StreamDevice
+from builder.modules.streamDevice import StreamDevice, add_protocol_file
 from builder.template import Substitution
 
 
@@ -15,12 +15,11 @@ class cmsIon(_cmsIon_Substitution):
     Module = 'CMSION'
     TemplateFile  = 'cmsIon.template'
 
-    # TODO: This previously had a dependence on streamDevice and handled copying the relevant protocol file
-    # Ensure that is handled correctly by ibek etc. Once certain remove the warning below
     @autodepends(_cmsIon_Device)
     def __init__(self, **kwargs):
         super().__init__(**kwargs)
-        print("WARNING: cmsIon instantiated. Previous version handled copying of protocol file. Has this been handled elsewhere?")
+        # The template uses cmsIon$(target=).protocol
+        add_protocol_file(f"data/cmsIon{self.args['target']}.protocol", 'CMSION')
 
 class cmsIon_CheckReset(_cmsIon_Substitution):
     TemplateFile = 'cmsIon_CheckReset.template'

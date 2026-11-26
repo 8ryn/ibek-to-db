@@ -1,4 +1,5 @@
 from builder.device import Device
+from builder.startup import quote, quote_escaped
 
 # These devices are used directly, while the others are loaded as part of
 # other devices
@@ -36,7 +37,11 @@ class AsynPort(Asyn):
 class _AsynOctetInterface(AsynPort):
 
     ValidSetOptionKeys = set([
-        'baud', 'bits', 'parity', 'stop', 'crtscts'])
+        'baud', 'bits', 'parity', 'stop', 'crtscts', 'clocal'])
+
+    # iocsh command creating the port, taking the port name, port address and
+    # priority, noAutoConnect and noProcessEos.
+    ConfigureCommand = None
 
     def __init__(self, port,
             name=None, input_eos=None, output_eos=None,
@@ -54,10 +59,27 @@ class _AsynOctetInterface(AsynPort):
         super().__init__(name)
 
 
+    def startup_commands(self):
+        name = quote(self.asyn_name)
+        lines = [
+            f'{self.ConfigureCommand}({name}, {quote(self.port_name)}, '
+            f'{self.priority}, {self.noAutoConnect}, {self.noProcessEos})']
+        lines += [f'asynSetOption({name}, 0, {quote(key)}, {quote(value)})'
+                  for key, value in self.options.items()]
+        if self.input_eos is not None:
+            lines.append(
+                f'asynOctetSetInputEos({name}, 0, {quote_escaped(self.input_eos)})')
+        if self.output_eos is not None:
+            lines.append(
+                f'asynOctetSetOutputEos({name}, 0, {quote_escaped(self.output_eos)})')
+        return lines
+
+
 class AsynSerial(_AsynOctetInterface):
     '''Asyn Serial Port'''
 
     DbdFileList = ['drvAsynSerialPort']
+    ConfigureCommand = 'drvAsynSerialPortConfigure'
 
     # just pass the port name to AsynOctet interface
     def __init__(self, port, name = None, **kwargs):
@@ -69,6 +91,7 @@ class AsynIP(_AsynOctetInterface):
     '''Asyn IP Port'''
 
     DbdFileList = ['drvAsynIPPort']
+    ConfigureCommand = 'drvAsynIPPortConfigure'
 
     # validate the port then pass it up
     def __init__(self, port, name = None, **kwargs):
@@ -91,6 +114,12 @@ class Vxi11(_AsynOctetInterface):
         self.timeout = timeout
         self.vxiName = vxiName
         super().__init__(port, name, **kwargs)
+
+    def startup_commands(self):
+        return [
+            f'vxi11Configure({quote(self.asyn_name)}, {quote(self.port_name)}, '
+            f'{self.flags}, {self.timeout}, {quote(self.vxiName)}, '
+            f'{self.priority}, {self.noAutoConnect})']
 
 
 def IsIpAddr(val):

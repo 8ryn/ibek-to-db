@@ -38,6 +38,22 @@ def quote(text):
     return f'"{text}"'
 
 
+_escapes = {'\r': 'r', '\n': 'n', '\t': 't', '"': '"', '\\': '\\'}
+
+
+def quote_escaped(text):
+    '''Quotes a string as an iocsh argument for commands that interpret C
+    style escapes (such as asynOctetSetInputEos), escaping control characters.
+    '''
+    def escape(char):
+        if char in _escapes:
+            return '\\' + _escapes[char]
+        if not ' ' <= char <= '~':
+            return '\\x%02x' % ord(char)
+        return char
+    return '"' + ''.join(map(escape, str(text))) + '"'
+
+
 @dataclass
 class NfsMount:
     '''An explicit RTEMS NFS mount of server:export at mount_point,
