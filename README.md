@@ -13,10 +13,12 @@ The IOC scripts are `linac.py`, `br.py` and `br01.py`. They reproduce the databa
 Run a script from the repository root, e.g.
 
     python linac.py [IOC_NAME] [--release FILE] [--out-dir DIR] [--env NAME=VALUE ...]
+                    [--build-files [--arch ARCH]]
 
 - `IOC_NAME` defaults to the production name (e.g. `LI-DI-IOC-01`). Use `LI-DI-IOC-10` for the test IOC.
 - `--release` selects the RELEASE file giving support module locations (see below).
 - `--env` adds or overrides startup script environment variables, e.g. `--env EPICS_CAS_SERVER_PORT=7164` when testing alongside production IOCs.
+- `--build-files` also writes a build tree for the IOC binary (see below). `--arch` sets its target, `RTEMS-beatnik` by default.
 
 This writes `iocs/<IOC>/`:
 
@@ -31,6 +33,19 @@ This writes `iocs/<IOC>/`:
 | `<IOC>_manifest.txt` | `configure/RELEASE` and `src/Makefile` fragments (module paths, dbd files, libraries) for building the IOC binary, plus anything not yet supported |
 
 The startup script uses paths relative to the IOC directory (`dbd/`, `db/`, `data/`), because RTEMS changes to the directory containing the script before running it. To deploy, put the contents of `iocs/<IOC>/` together with `dbd/<IOC>.dbd` from the binary build in the directory the IOC boots from.
+
+### Building the IOC binary locally
+
+With `--build-files`, the IOC directory also gets:
+- a top-level `Makefile`;
+- `configure/`: EPICS base's IOC templates plus a generated `RELEASE`, with the target architecture added to `CONFIG_SITE`;
+- `src/`: a `Makefile` with the dbd files and libraries the IOC needs, and a `Main.cpp`.
+
+Running `make` in `iocs/<IOC>/` then builds `bin/<arch>/<IOC>.boot` and installs `dbd/<IOC>.dbd` next to the startup script, `db/` and `data/`. The directory then holds everything the IOC needs.
+
+Two things to know:
+- `CHECK_RELEASE` is set to `WARN`, so support modules built against slightly different module versions (such as a local diagTools) don't stop the build.
+- `make distclean` and `make uninstall` also delete `db/`. Re-run the IOC script to regenerate it.
 
 ## Support module locations
 
