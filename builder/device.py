@@ -2,7 +2,7 @@ import os
 
 import epicsdbbuilder
 
-from builder import requirements
+from builder import requirements, startup
 from builder.support import module_path
 
 
@@ -14,6 +14,10 @@ class Device():
     DbdFileList = []
     LibFileList = []
     _loaded_dbds = set()
+
+    # Startup script ordering: lower phases are initialised first, and devices
+    # within a phase in creation order.
+    startup_phase = 0
 
     @classmethod
     def load_dbd_list(cls):
@@ -31,6 +35,15 @@ class Device():
 
     def __init__(self):
         self.load_dbd_list()
+        startup.register_device(self)
+
+    def startup_commands(self):
+        '''Startup script lines run before iocInit to initialise this device.'''
+        return []
+
+    def post_init_commands(self):
+        '''Startup script lines run after iocInit.'''
+        return []
 
 
 def autodepends(*devices):

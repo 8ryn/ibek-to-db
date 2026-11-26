@@ -5,7 +5,7 @@ from pathlib import Path
 
 import epicsdbbuilder
 
-from builder import requirements, support
+from builder import requirements, startup, support
 from builder.autosave_helper import db_to_req
 from builder.template import Substitution
 
@@ -88,14 +88,19 @@ def write_manifest(path, ioc_name, dbd_name):
     lines += [f'{dbd_name}_SRCS += {dbd_name}_registerRecordDeviceDriver.cpp']
     lines += [f'{dbd_name}_LIBS += {lib}' for lib in requirements.libs()]
     lines += [f'{dbd_name}_LIBS += $(EPICS_BASE_IOC_LIBS)']
+    if startup.todos():
+        lines += ['', '# ---- TODO: not yet supported ----']
+        lines += [f'# {line}' for todo in startup.todos()
+                  for line in todo.splitlines()]
     Path(path).write_text('\n'.join(lines) + '\n')
     print(f"Wrote {path}")
 
 
 def write_ioc(ioc_name: str, out_dir='iocs', dbd_name=None):
     """Write all generated files for an IOC into {out_dir}/{ioc_name}:
+    - st{ioc_name}.cmd: the startup script
     - db/: database and substitution files (see write_db)
-    - data/: autosave request files
+    - data/: autosave request files and other runtime data files
     - {ioc_name}_manifest.txt: what the IOC binary must be built with
     dbd_name is the name of the IOC binary's dbd file, which defaults to the IOC
     name; set it when the IOC runs a binary shared with other IOCs.
@@ -107,5 +112,9 @@ def write_ioc(ioc_name: str, out_dir='iocs', dbd_name=None):
     # Request files list the builder records before the template records.
     db_to_req(
         list(reversed(db_files)), ioc_name=ioc_name, out_dir=ioc_dir / 'data')
+    startup.copy_data_files(ioc_dir / 'data')
+    startup.write_startup(
+        ioc_dir / f'st{ioc_name}.cmd', ioc_name, dbd_name,
+        [db.relative_to(ioc_dir).as_posix() for db in db_files])
     write_manifest(ioc_dir / f'{ioc_name}_manifest.txt', ioc_name, dbd_name)
     return ioc_dir
