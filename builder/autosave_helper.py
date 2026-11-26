@@ -1,6 +1,7 @@
 # Helper functions for adding autosave comments and parser to create .req files
 
 from contextlib import ExitStack
+from pathlib import Path
 
 from epicsdbbuilder.recordbase import Record
 
@@ -9,12 +10,15 @@ def add_autosave(record: Record, field = 'VAL', pass_num = 0):
     """Add autosave metadata to a record."""
     record.add_metadata(f'autosave {pass_num} {field}')
 
-def db_to_req(db_file_names: str | list[str], passes = [0,1,2], ioc_name: str|None = None):
-    if isinstance(db_file_names, str):
+def db_to_req(db_file_names: str | list[str], passes = [0,1,2], ioc_name: str|None = None,
+              out_dir='.'):
+    if isinstance(db_file_names, (str, Path)):
         db_file_names = [db_file_names]
     if ioc_name is None:
-        ioc_name = db_file_names[0].split('.')[0].split('_')[0]
-    req_file_names = {pass_num:f"{ioc_name}_{pass_num}.req" for pass_num in passes}
+        ioc_name = Path(db_file_names[0]).name.split('.')[0].split('_')[0]
+    out_dir = Path(out_dir)
+    out_dir.mkdir(parents=True, exist_ok=True)
+    req_file_names = {pass_num: out_dir / f"{ioc_name}_{pass_num}.req" for pass_num in passes}
     with ExitStack() as stack: #Allows automatic closing of files when done
         req_files = {pass_num: stack.enter_context(open(name, 'w')) for pass_num, name in req_file_names.items()}
         for fname in db_file_names:

@@ -8,7 +8,7 @@ from builder import support
 from builder.DLSRecordName import SetDLSRecordNames, SetDomain
 from builder.modules.ipac import DIRECTION_INPUT
 from builder.template import Substitution
-from builder.writer_helper import write_db
+from builder.writer_helper import parse_args, write_ioc
 import components.fanMonitor as fanMonitor
 import components.timing as timing
 import components.pin as pin
@@ -49,11 +49,11 @@ Hardware connections:
 '''
 
 
-support.parse_args()
+args = parse_args(Location + '-DI-IOC-01')
 support.initialise_dbd()
 SetDLSRecordNames()
 
-ioc_name = Location + '-DI-IOC-01'
+ioc_name = args.ioc_name
 
 autosave_add_templates(ioc_name)
 
@@ -88,4 +88,4 @@ pins = pin.PINs(pin_counters)
 cmsIon.createCmsIon(er, cmsIonSerialCard, Location, 1, 1)
 cmsIon.createCmsIon(er, cmsIonSerialCard, Location, 2, 2)
 
-write_db(f'br{cell:02d}')
+write_ioc(ioc_name, args.out_dir)

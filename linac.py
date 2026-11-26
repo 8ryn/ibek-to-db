@@ -10,8 +10,7 @@ from builder import support
 from builder.DLSRecordName import SetDLSRecordNames, SetDomain
 from builder.modules.IOCinfo import IOCinfo
 from builder.modules.ipac import DIRECTION_INPUT, DIRECTION_OUTPUT
-from builder.writer_helper import write_db
-from builder.autosave_helper import db_to_req
+from builder.writer_helper import parse_args, write_ioc
 
 from builder.modules.Hy8402 import Hy8402
 from builder.modules.ipac import Hy8001, Hy8002
@@ -58,11 +57,11 @@ Hardware connections:
   9.C   <- Fan status monitor
 '''
 
-support.parse_args()
+args = parse_args('LI-DI-IOC-01')
 support.initialise_dbd()
 SetDLSRecordNames()
 
-ioc_name = 'LI-DI-IOC-01'
+ioc_name = args.ioc_name
 
 autosave_add_templates(ioc_name)
 
@@ -199,8 +198,5 @@ lb1_beam = beamControl.BeamControlBits(1, None,
     (1, li_yagfc1), (2, li_yag2), (3, li_yagfc2), (4, li_oyag1),
     (10, lb_oyag1), (11, dipole1), (14, lb_oyag2), (15, dipole2))
 
-# Write db files
-write_db('linac')
-
-# Parse autosave comments to create .req files
-db_to_req(['linac.db', 'linac_expanded.db'])
+# Write db, substitution and autosave request files
+write_ioc(ioc_name, args.out_dir)

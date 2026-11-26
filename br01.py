@@ -21,6 +21,7 @@ import components.signals as signals
 import components.beamControl as beamControl
 import components.DCCT as DCCT
 import components.pin as pin
+from builder.writer_helper import parse_args, write_ioc
 
 
 
@@ -67,9 +68,9 @@ Hardware connections:
 IocLocation = 'BR01C'
 IocArea = 'DI'
 IocNumber = 1
-IocName = '%s-%s-IOC-%02d' % (IocLocation, IocArea, IocNumber)
+args = parse_args('%s-%s-IOC-%02d' % (IocLocation, IocArea, IocNumber))
+IocName = args.ioc_name
 
-support.parse_args()
 support.initialise_dbd()
 SetDLSRecordNames()
 
@@ -180,5 +181,4 @@ records.seq('INIT_CPU',
     LNK1 = ImportRecord('%s:CPU:LOAD' % IocName).HIGH)
 UnsetDevice()
 
-epicsdbbuilder.WriteRecords('br01.db')
-print("Wrote br01.db")
+write_ioc(IocName, args.out_dir)

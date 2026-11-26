@@ -18,11 +18,10 @@ and
 only needs a different RELEASE file.
 
 The RELEASE file used is, in order of preference: the ``--release`` command line
-option (see parse_args), the IBEK_TO_DB_RELEASE environment variable, or
-configure/RELEASE in this repository.
+option (see writer_helper.parse_args), the IBEK_TO_DB_RELEASE environment
+variable, or configure/RELEASE in this repository.
 """
 
-import argparse
 import os
 import re
 import shutil
@@ -138,16 +137,3 @@ def msi():
 def initialise_dbd():
     '''Loads the EPICS base record definitions into epicsdbbuilder.'''
     epicsdbbuilder.InitialiseDbd(epics_base())
-
-
-def parse_args(argv=None, description=None):
-    '''Parses the command line options common to all IOC scripts and loads the
-    selected RELEASE file.'''
-    parser = argparse.ArgumentParser(description=description)
-    parser.add_argument(
-        '--release', metavar='FILE',
-        help=f'RELEASE file giving EPICS base and support module paths '
-             f'(default: ${ENV_VAR} or {DEFAULT_RELEASE})')
-    args = parser.parse_args(argv)
-    load_release(args.release)
-    return args
