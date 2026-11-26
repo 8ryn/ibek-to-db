@@ -7,6 +7,7 @@ class IpCarrier(Device):
 
     Module = 'IPAC'
     DbdFileList = ['drvIpac']
+    LibFileList = ['Ipac']
 
     def __init__(self, slot, ip_support=True):
         super().__init__()
@@ -22,6 +23,7 @@ class IpDevice(Device): #Have kept this for now, have not yet worked out if nece
 
     Module = 'IPAC'
     DbdFileList = ['drvIpac']
+    LibFileList = ['Ipac']
 
     def __init__(self, carrier: IpCarrier, ipslot, cardid=None):
         '''Every IP device is attached to a specific carrier card in a

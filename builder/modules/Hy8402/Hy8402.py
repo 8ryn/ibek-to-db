@@ -7,6 +7,7 @@ from builder.modules.asyn import Asyn
 class Hy8402(IpDevice, Asyn):
     Module = 'HY8402IP'
     DbdFileList = ['Hy8402ip', 'funcgenRecord']
+    LibFileList = ['Hy8402ip']
 
     def __init__(self, carrier, ipslot):
         super().__init__(carrier, ipslot, None)

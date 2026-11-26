@@ -7,6 +7,8 @@ from builder.template import Substitution
 class _AutosaveFile(Substitution):
     Macros = ('device', 'file',)
     Module = 'AUTOSAVE'
+    DbdFileList = ['asSupport']
+    LibFileList = ['autosave']
     TemplateFile = 'dlssrfile.template'
 
 class _AutosaveStatus(Substitution):

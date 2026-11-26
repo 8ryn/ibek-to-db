@@ -5,6 +5,7 @@ class DLS8515(IpDevice):
     '''Configure a Hy8515 ip module for RS232 serial communication'''
     Module = 'DLS8515'
     DbdFileList = ['DLS8515']
+    LibFileList = ['DLS8515']
 
     def __init__(self, carrier, ipslot, prefix="ty"):
         self.prefix = prefix

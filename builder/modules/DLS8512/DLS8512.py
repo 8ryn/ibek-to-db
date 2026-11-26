@@ -5,6 +5,7 @@ from builder.modules.ipac.Carrier import IpDevice
 class DLS8512(IpDevice):
     Module = 'DLS8512'
     DbdFileList = ['DLS8512']
+    LibFileList = ['DLS8512']
 
     def __init__(self, carrier, ipslot, cardid=None,
                  timer=False, ignoreoverflow=True):

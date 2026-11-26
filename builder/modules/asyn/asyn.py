@@ -8,6 +8,7 @@ __all__ = ['Asyn', 'AsynSerial', 'AsynIP']
 class Asyn(Device):
     Module = 'ASYN'
     DbdFileList = ['asyn']
+    LibFileList = ['asyn']
 
 
 class AsynPort(Asyn):

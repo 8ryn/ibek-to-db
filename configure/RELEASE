@@ -17,6 +17,7 @@ HY8402IP = $(SUPPORT)/Hy8402ip/4-13
 IOCINFO = $(SUPPORT)/IOCinfo/4-2-8
 IPAC = $(SUPPORT)/ipac/2-8dls4-8-1
 MRFTIMING = $(SUPPORT)/mrfTiming/2-4-1dls10
+STREAMDEVICE = $(SUPPORT)/streamDevice/2-5dls14
 TIMINGTEMPLATES = $(SUPPORT)/TimingTemplates/6-11
 
 # Local diagnostics support module

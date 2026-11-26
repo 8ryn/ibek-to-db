@@ -1,10 +1,12 @@
-from builder.device import Device, autodepends
+from builder.device import autodepends
+from builder.modules.streamDevice import StreamDevice
 from builder.template import Substitution
 
 
-class _cmsIon_Device(Device):
+class _cmsIon_Device(StreamDevice):
     Module = 'CMSION'
     DbdFileList = ['cmsIonSupport']
+    LibFileList = ['cmsIon']
 
 class _cmsIon_Substitution(Substitution):
     Module = 'CMSION'

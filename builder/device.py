@@ -2,23 +2,25 @@ import os
 
 import epicsdbbuilder
 
+from builder import requirements
 from builder.support import module_path
 
 
 class Device():
 
-    # RELEASE macro naming the support module providing DbdFileList
+    # RELEASE macro naming the support module providing the files below
     Module = None
+    # dbd files and libraries the IOC needs for this class (see requirements)
     DbdFileList = []
+    LibFileList = []
     _loaded_dbds = set()
 
     @classmethod
     def load_dbd_list(cls):
-        for klass in reversed(cls.__mro__):
-            for dbd in klass.__dict__.get('DbdFileList', []):
-                dbdpath = os.path.join(
-                    module_path(klass.Module), 'dbd', dbd + '.dbd')
-                cls.load_dbd(dbdpath)
+        requirements.require(cls)
+        for module, dbd in requirements.dbd_files(cls):
+            dbdpath = os.path.join(module_path(module), 'dbd', dbd + '.dbd')
+            cls.load_dbd(dbdpath)
 
     @classmethod
     def load_dbd(cls, dbd):

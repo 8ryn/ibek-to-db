@@ -2,6 +2,7 @@ import os
 import re
 import sys
 
+from builder import requirements
 from builder.support import module_path
 
 # This re matches the $( msi syntax until the first ) or (
@@ -68,6 +69,8 @@ class Substitution():
         #instance tracking
         if not self.instances:
             Substitution._all_subclasses.append(self.__class__)
+            requirements.require_module(self.Module)
+            requirements.require(self.__class__)
         self.instances.append(self)
 
 

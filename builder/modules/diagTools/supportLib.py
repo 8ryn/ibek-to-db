@@ -8,6 +8,7 @@ from builder.device import Device
 class supportLib(Device):
     Module = 'DIAGTOOLS'
     DbdFileList = ['diagToolsSupport']
+    LibFileList = ['diagToolsSupport']
 
     def sub(self, name, **args):
         return records.sub(name, **args)

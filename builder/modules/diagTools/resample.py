@@ -13,6 +13,7 @@ class resampleLib(Device):
     module.'''
     Module = 'DIAGTOOLS'
     DbdFileList = ['diagToolsResample']
+    LibFileList = ['diagToolsResample']
 
 
 
