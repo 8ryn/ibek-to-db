@@ -12,10 +12,12 @@ from builder.build_files import (
 from builder.template import Substitution
 
 
-def parse_args(default_ioc_name, argv=None, description=None):
-    '''Parses the command line options common to all IOC scripts and loads the
+def parse_args(default_ioc_name, argv=None, description=None, parents=()):
+    '''Parses the command line options common to all IOC scripts, plus those
+    of the argparse parents (created with add_help=False), and loads the
     selected RELEASE file. Returns the parsed arguments.'''
-    parser = argparse.ArgumentParser(description=description)
+    parser = argparse.ArgumentParser(
+        description=description, parents=list(parents))
     parser.add_argument(
         'ioc_name', nargs='?', default=default_ioc_name,
         help=f'Name of the IOC to generate (default: {default_ioc_name})')
