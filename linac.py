@@ -8,7 +8,6 @@ import epicsdbbuilder
 from builder import support
 
 from builder.DLSRecordName import SetDLSRecordNames, SetDomain
-from builder.modules.IOCinfo import IOCinfo
 from builder.modules.ipac import DIRECTION_INPUT, DIRECTION_OUTPUT
 from builder.writer_helper import parse_args, write_ioc
 
@@ -16,15 +15,9 @@ from builder.modules.Hy8402 import Hy8402
 from builder.modules.ipac import Hy8001, Hy8002
 from builder.modules.Hy8401 import Hy8401
 from builder.modules.DLS8515 import DLS8516
-from builder.modules.autosave import Autosave
-from builder.modules.devIocStats import IocAdminRTEMS
 
-from components import cmsIon, fanMonitor, timing, signals, actuator, camera, beamControl, stats, common
+from components import cmsIon, fanMonitor, timing, signals, actuator, camera, beamControl, common
 
-# Directory holding the autosave files of all RTEMS IOCs, as seen from the IOC.
-# This is the RTEMS test area, reached through the NFS mount made at boot.
-# TODO: change to the production location once decided.
-AUTOSAVE_PATH = '/exports/iocs/rtems/autosave'
 '''Linac Hardware Layout
 
 VME   IP
@@ -69,15 +62,7 @@ SetDLSRecordNames()
 
 ioc_name = args.ioc_name
 
-common.set_environment('LI')
-
-Autosave(ioc_name, AUTOSAVE_PATH)
-
-IOCinfo(device = ioc_name)
-
-IocAdminRTEMS(IOC = ioc_name)
-
-stats.status(ioc_name)
+common.setup_ioc(ioc_name, 'LI')
 
 # Card 4: Radiation Safety monitor and crate fan temperature monitor.
 # ======
