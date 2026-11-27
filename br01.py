@@ -14,13 +14,13 @@ from builder.modules.Hy8402 import Hy8402
 from builder.modules.ipac import DIRECTION_INPUT, DIRECTION_OUTPUT
 import components.timing as timing
 import components.fanMonitor as fanMonitor
-import components.stats as stats
 import components.camera as camera
 import components.actuator as actuator
 import components.signals as signals
 import components.beamControl as beamControl
 import components.DCCT as DCCT
 import components.pin as pin
+import components.common as common
 from builder.writer_helper import parse_args, write_ioc
 
 
@@ -74,7 +74,7 @@ IocName = args.ioc_name
 support.initialise_dbd()
 SetDLSRecordNames()
 
-stats.status(IocName)
+common.setup_ioc(IocName, IocLocation)
 
 # Card 4: PIN radiation detectors, fan monitor, crate status inputs
 # ======
