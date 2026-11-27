@@ -99,15 +99,15 @@ lb_ict_controls, br_ict_controls = (card5.register(48, 8), card5.register(56, 8)
 card6 = Hy8002(6)    # Sheet 5 and 7
 
 # Triggered ADC
-gen_adc = Hy8401(card6, 0)
+gen_adc = Hy8401(card6, 0, intEnable=1, sampleSize=19000)
 lb_ict_channel = gen_adc.channel(0)
 br_ict_channel = gen_adc.channel(1)
 dcct_channel   = gen_adc.channel(2)
 
-spare_adc = Hy8401(card6,1)   # Miscellaneous signals (on booster trigger)
+spare_adc = Hy8401(card6, 1)   # Miscellaneous signals (on booster trigger)
 
 # PMT input and gain control
-pmt_adc = Hy8401(card6, 2)
+pmt_adc = Hy8401(card6, 2, intEnable=1, sampleSize=signals.PMTsampleSize)
 pmt_dac = Hy8402(card6, 3)     # PMT gain control
 pmt_adc_channels = [pmt_adc.channel(i) for i in range(8)]
 pmt_dac_channels = [pmt_dac.channel(i) for i in range(8)]
