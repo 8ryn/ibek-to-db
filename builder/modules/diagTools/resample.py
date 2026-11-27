@@ -2,10 +2,11 @@
 # purpose signal processing tools as well as the core resample waveform
 # function.
 
-import os, os.path
+import os.path
 
 from epicsdbbuilder import records
 from builder.device import Device, autodepends
+from builder.startup import add_data_file
 
 
 class resampleLib(Device):
@@ -18,19 +19,17 @@ class resampleLib(Device):
 
 
 class ReadFile(resampleLib):
-    '''Waveform records read from a file.'''
+    '''Waveform records read from a file. The files are copied into the IOC's
+    data/ directory, from path (relative to the current directory).'''
 
     def __init__(self, path='filters'):
         super().__init__()
-        #Given IOC running on VME this may be more complicated but should still be able
-        # to point to a directory that is accessible to the IOC? #TODO
-        self.path = '/path/to/filters/in/genericIoc/'
+        self.path = path
 
     def ReadFileWaveform(self, name, filename, length):
-        #This relies on filters being present in a defined directory in the generic IOC
         return records.waveform(name,
             DTYP = 'ReadFileWaveform',
-            INP  = '@' + os.path.join(self.path, filename),
+            INP  = '@' + add_data_file(os.path.join(self.path, filename)),
             FTVL = 'FLOAT',
             NELM = length)
 
