@@ -16,6 +16,11 @@ class DLS8512(IpDevice):
         # automatically continue when they overflow.
         self.features = ((not timer) << 0) | (ignoreoverflow << 2)
 
+    def startup_commands(self):
+        return [
+            f'DLS8512Configure({self.cardid}, {self.carrier.carrier_index()}, '
+            f'{self.ipslot}, {self.vector}, {self.features})']
+
     def channel(self, channel):
         return _DLS8512channel(self, channel)
 
