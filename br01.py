@@ -3,9 +3,9 @@
 import epicsdbbuilder
 
 from builder import support
-from epicsdbbuilder import ImportRecord, records
+from epicsdbbuilder import ImportRecord
 
-from builder.DLSRecordName import SetDLSRecordNames, SetDomain, SetDevice, UnsetDevice
+from builder.DLSRecordName import SetDLSRecordNames, SetDomain
 from builder.modules.ipac import Hy8001, Hy8002
 from builder.modules.DLS8512 import DLS8512
 from builder.modules.Hy8401 import Hy8401
@@ -175,10 +175,10 @@ DCCT.BR('DCCT', 1, er.TickEvent, dcct_channel,
 
 pins = pin.PINs(pin_counters)
 
-SetDevice('CTRL', 1)
-records.seq('INIT_CPU',
-    DO1  = 65,   PINI = 'YES',  SELM = 'All',
-    LNK1 = ImportRecord('%s:CPU:LOAD' % IocName).HIGH)
-UnsetDevice()
+# The iocbuilder version had a BR01C-DI-CTRL-01:INIT_CPU record raising the
+# vxStats CPU:LOAD alarm threshold from 50% to 65%, as the ICT and DCCT records
+# use around 60% of the vxWorks CPU. On RTEMS, devIocStats' IOC_CPU_LOAD
+# already alarms at 70% (MAJOR at 80%) and autosaves its limits, so it is not
+# needed.
 
 write_ioc(IocName, args.out_dir)
