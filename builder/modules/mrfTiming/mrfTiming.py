@@ -149,11 +149,13 @@ class _EventReceiverCore(Device):
         raise NotImplementedError
 
     def startup_commands(self):
+        # The vxWorks IOCs also called syncSysClock() to set the clock from
+        # NTP. dlsTime only builds it for vxWorks: EPICS sets the RTEMS clock
+        # from NTP at boot.
         return [
             self.configure_command(),
             f'ErTimeProviderInit({self.priority})',
             'installLastResortEventProvider()',
-            'syncSysClock()',
         ]
 
 
