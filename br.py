@@ -1,6 +1,5 @@
-#Protype/experminetal creator of 8001 db files. Ignores the paring side of things and just tests the creation of the db files.
-
-# Try to create the db file corresponding to br with only card 4
+# IOC generator for BR02C and BR04C, which have the same hardware: select the
+# cell with --cell.
 import argparse
 
 import epicsdbbuilder
